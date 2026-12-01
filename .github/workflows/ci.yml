@@ -13,7 +13,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: measured-reference-evaluation, path: docs/evaluation.json}
   studio:
-    runs-on: ubuntu-latest
+    # Playwright 1.58 browser dependencies support Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
